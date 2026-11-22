@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casebot Runs</title>
+<style>
+:root { --bg: #f6f7f9; --panel: #ffffff; --border: #e2e5ea; --text: #1d2330; --muted: #677084; --accent: #3b5bdb; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #11141a; --panel: #1a1f29; --border: #2a3140; --text: #e6e9ef; --muted: #98a1b3; --accent: #8ea4ff; }
+}
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 16px; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+p { color: var(--muted); margin: 0 0 24px; }
+a.run { display: block; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+        margin-bottom: 12px; color: inherit; text-decoration: none; }
+a.run:hover { border-color: var(--accent); }
+a.run b { color: var(--accent); }
+a.run span { display: block; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Casebot runs</h1>
+<p>Static exports of the log viewer. Each opens the same viewer used during development, with the run's data saved alongside it. No database or server needed.</p>
+<a class="run" href="v2_realtime_replay/index.html"><b>v2 realtime replay</b>
+  <span>Six seed tasks across Harlow &amp; Pike, Delgado and Okafor, simulated 11/16 to 11/27/2026. See docs/v2_realtime_replay.md.</span></a>
+<a class="run" href="v1_realtime_replay/index.html"><b>v1 realtime replay</b>
+  <span>The first realtime replay of the seed tasks, for comparison with v2.</span></a>
+<a class="run" href="castillo_brandt_pilot/index.html"><b>Castillo &amp; Brandt pilot</b>
+  <span>Task 941001 for the newly onboarded firm: approval by recipient, no voicemails, closure days. See docs/onboarding_castillo_brandt.md.</span></a>
+<a class="run" href="harlow_pike_tricky_pilot/index.html"><b>Harlow &amp; Pike tricky pilot</b>
+  <span>Task 900105: an existing firm on the new code, with ineligible approvals, a relayed hold and a mixed approve-and-revise reply.</span></a>
+</main>
+</body>
+</html>
