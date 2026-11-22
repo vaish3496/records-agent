@@ -1,0 +1,46 @@
+{
+  "contacts": [
+    {"personId": "c-100", "fullName": "Marcus Lee", "personTypes": ["Client"], "dob": "1984-03-12", "phones": [{"number": "312-555-0144", "label": "Mobile"}]},
+    {"personId": "c-101", "fullName": "Priya Nair", "personTypes": ["Client"], "dob": "1991-07-30", "phones": [{"number": "305-555-0190", "label": "Mobile"}]},
+    {"personId": "c-102", "fullName": "Samuel Ortiz", "personTypes": ["Client"], "dob": null, "phones": [{"number": "213-555-0122", "label": "Mobile"}]},
+    {"personId": "c-103", "fullName": "Grace Kim", "personTypes": ["Client"], "dob": "1979-11-02", "phones": [{"number": "213-555-0175", "label": "Mobile"}]},
+
+    {"personId": "p-200", "fullName": "Lakeshore Orthopedics", "personTypes": ["Medical Provider"],
+     "phones": [{"number": "312-555-0300", "label": "Main"}],
+     "faxes": [{"number": "312-555-0301", "label": "Records"}],
+     "emails": [{"address": "records@lakeshore-ortho.example", "label": "Records"}],
+     "notes": "Medical records and billing handled by the same office."},
+
+    {"personId": "p-201", "fullName": "Midtown Imaging Center", "personTypes": ["Medical Provider"],
+     "phones": [{"number": "312-555-0320", "label": "Main"}],
+     "faxes": [], "emails": [],
+     "notes": "Records requests go through a third-party release-of-information vendor. Vendor details unknown."},
+
+    {"personId": "p-202", "fullName": "Bayview Physical Therapy", "personTypes": ["Medical Provider"],
+     "phones": [{"number": "305-555-0410", "label": "Front desk"}],
+     "faxes": [{"number": "305-555-0411", "label": "Records"}, {"number": "305-555-0499", "label": "Records (updated 2024)"}],
+     "emails": [{"address": "billing@bayviewpt.example", "label": "Billing"}],
+     "notes": "Two different records fax numbers on file."},
+
+    {"personId": "i-300", "fullName": "Granite Mutual Insurance", "personTypes": ["Insurance Carrier"],
+     "phones": [{"number": "800-555-0500", "label": "Claims"}],
+     "faxes": [{"number": "800-555-0501", "label": "Claims"}],
+     "emails": [{"address": "claims@granitemutual.example", "label": "Claims"}],
+     "notes": ""},
+
+    {"personId": "p-203", "fullName": "Mercy Medical Group - Downtown", "personTypes": ["Medical Provider"],
+     "phones": [{"number": "213-555-0600", "label": "Main"}],
+     "faxes": [{"number": "213-555-0601", "label": "HIM"}],
+     "emails": [], "notes": ""},
+
+    {"personId": "p-204", "fullName": "Mercy Medical Group - Eastside Urgent Care", "personTypes": ["Medical Provider"],
+     "phones": [{"number": "213-555-0650", "label": "Main"}],
+     "faxes": [{"number": "213-555-0651", "label": "HIM"}],
+     "emails": [], "notes": ""},
+
+    {"personId": "p-205", "fullName": "Sunset Chiropractic", "personTypes": ["Medical Provider"],
+     "phones": [{"number": "213-555-0700", "label": "Office"}],
+     "faxes": [], "emails": [{"address": "frontdesk@sunsetchiro.example", "label": "Front desk"}],
+     "notes": "Small office, one front-desk person. Hours 9-5 Mon-Fri."}
+  ]
+}

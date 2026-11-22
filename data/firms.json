@@ -1,0 +1,52 @@
+{
+  "firms": [
+    {
+      "firmId": "harlow-pike",
+      "name": "Harlow & Pike",
+      "timezone": "America/Chicago",
+      "staff": [
+        {"username": "jreyes", "fullName": "Jenna Reyes", "role": "Paralegal"},
+        {"username": "tmoss", "fullName": "Tom Moss", "role": "Paralegal"},
+        {"username": "dpike", "fullName": "Daniel Pike", "role": "Attorney"}
+      ],
+      "howTheyWork": [
+        "Paralegals assign tasks to the agent.",
+        "Nothing goes out unless the paralegal who assigned the task approves the exact draft.",
+        "Only contact us when we need to do something. Routine progress should stay quiet."
+      ]
+    },
+    {
+      "firmId": "delgado",
+      "name": "Delgado Law",
+      "timezone": "America/New_York",
+      "staff": [
+        {"username": "mdelgado", "fullName": "Maria Delgado", "role": "Attorney"},
+        {"username": "kwhite", "fullName": "Kevin White", "role": "Case Manager"}
+      ],
+      "howTheyWork": [
+        "No approvals needed. Send on your own.",
+        "Log outcomes as case notes on the project, not as comments on the task.",
+        "Never email Granite Mutual. They only accept fax.",
+        "Never mark tasks complete. We close them ourselves."
+      ]
+    },
+    {
+      "firmId": "okafor",
+      "name": "Okafor Injury Group",
+      "timezone": "America/Los_Angeles",
+      "staff": [
+        {"username": "cokafor", "fullName": "Chidi Okafor", "role": "Attorney"},
+        {"username": "lbaker", "fullName": "Lena Baker", "role": "Attorney"},
+        {"username": "rsingh", "fullName": "Ravi Singh", "role": "Paralegal", "supportsAttorney": "cokafor"},
+        {"username": "agomez", "fullName": "Ana Gomez", "role": "Paralegal", "supportsAttorney": "lbaker"},
+        {"username": "intake1", "fullName": "Front Desk Intake", "role": "Intake"}
+      ],
+      "howTheyWork": [
+        "Notify the paralegal who supports the attorney on the case, not whoever created the task.",
+        "Use +@ for 'FYI, handled' and @ only when we need to act.",
+        "We want to see what the agent is doing on our cases.",
+        "Don't call provider offices too often or leave too many voicemails."
+      ]
+    }
+  ]
+}

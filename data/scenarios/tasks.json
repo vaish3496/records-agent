@@ -1,0 +1,29 @@
+{
+  "_comment": "Extra tasks for testing scenarios the sample data doesn't cover. Fictional, same model as data/tasks.json.",
+  "tasks": [
+    {
+      "noteId": 900103,
+      "projectId": 5001,
+      "isTask": true,
+      "isCompleted": false,
+      "author": "jreyes",
+      "assignee": "casebot",
+      "createdAt": "2026-11-20T22:00:00Z",
+      "targetDate": "2026-11-30",
+      "body": "@casebot request records and bills from Lakeshore Orthopedics, and imaging plus CD from Midtown Imaging, DOS 8/14/2026 to present. Midtown's records vendor is ClearPath ROI, fax 312-555-0911.",
+      "comments": []
+    },
+    {
+      "noteId": 900104,
+      "projectId": 5002,
+      "isTask": true,
+      "isCompleted": false,
+      "author": "tmoss",
+      "assignee": "casebot",
+      "createdAt": "2026-11-23T15:00:00Z",
+      "targetDate": "2026-12-04",
+      "body": "@casebot request records and bills from Lakeshore Orthopedics, DOS 9/5/2026 to present.",
+      "comments": []
+    }
+  ]
+}

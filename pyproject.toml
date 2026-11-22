@@ -1,0 +1,26 @@
+[project]
+name = "records-agent"
+version = "0.1.0"
+description = "Records request agent for PI law firms (take-home)"
+readme = "README.md"
+authors = [
+    { name = "vaish3496", email = "vaishnavdamani3496@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "deepagents==0.7.41",
+    "langchain-anthropic>=1.7.12",
+    "langchain-openai>=1.8.5",
+    "langgraph-checkpoint-sqlite>=3.1.3",
+    "pypdf>=7.1.1",
+    "python-dotenv>=1.2.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.21,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

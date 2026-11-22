@@ -1,0 +1,8 @@
+{
+  "_comment": "Enforced execution settings for Delgado Law. Maintained by people, read on every irreversible action.",
+  "approval": "none",
+  "allowCompletion": false,
+  "faxOnlyContacts": [
+    "i-300"
+  ]
+}

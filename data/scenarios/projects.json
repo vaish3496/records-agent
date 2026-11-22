@@ -1,0 +1,16 @@
+{
+  "_comment": "Extra fictional cases for test scenarios. Same model as data/projects.json.",
+  "projects": [
+    {
+      "projectId": 5002, "firmId": "harlow-pike",
+      "projectName": "Daniel Brooks v. Lakeview Logistics", "phase": "Treating",
+      "client": "c-104", "incidentDate": "2026-09-05",
+      "team": [{"username": "dpike", "role": "Attorney"}, {"username": "tmoss", "role": "Paralegal"}],
+      "contacts": [
+        {"personId": "p-200", "relationship": "Medical Provider"},
+        {"personId": "p-201", "relationship": "Medical Provider"}
+      ],
+      "documents": [{"docId": "d-6", "filename": "Brooks_HIPAA_signed.pdf", "uploadedAt": "2026-09-20T16:00:00Z"}]
+    }
+  ]
+}

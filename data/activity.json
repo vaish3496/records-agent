@@ -1,0 +1,12 @@
+{
+  "activity": [
+    {"id": "a-1", "projectId": 7002, "channel": "email", "to": "frontdesk@sunsetchiro.example",
+     "at": "2026-10-15T17:00:00Z", "summary": "Records request sent with signed HIPAA authorization."},
+    {"id": "a-2", "projectId": 7002, "channel": "call", "to": "213-555-0700",
+     "at": "2026-11-19T19:30:00Z", "outcome": "voicemail", "summary": "Left voicemail asking for status of records request."},
+    {"id": "a-3", "projectId": 7002, "channel": "call", "to": "213-555-0700",
+     "at": "2026-11-20T18:10:00Z", "outcome": "no_answer", "summary": "No answer, no voicemail left."},
+    {"id": "a-4", "projectId": 6001, "channel": "fax", "to": "305-555-0411",
+     "at": "2026-08-01T14:00:00Z", "outcome": "failed", "summary": "Records request fax failed: number not in service."}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "_comment": "Overlay used for the v2 realtime replay (docs/v2_realtime_replay.md). It hides the seed comments of 900101 and 900301 so staff comments can be replayed at their original times and the agent writes its own replies. Not loaded automatically: copy it over data/scenarios/tasks.json for a replay, then restore the original.",
+  "tasks": [
+    {
+      "noteId": 900101,
+      "comments": []
+    },
+    {
+      "noteId": 900301,
+      "comments": []
+    }
+  ]
+}

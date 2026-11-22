@@ -1,0 +1,51 @@
+{
+  "tasks": [
+    {
+      "noteId": 900101, "projectId": 5001, "isTask": true, "isCompleted": false,
+      "author": "jreyes", "assignee": "casebot", "createdAt": "2026-11-16T14:05:00Z", "targetDate": "2026-11-23",
+      "body": "@casebot please request medical records and bills from Lakeshore Orthopedics, DOS 8/14/2026 to present.",
+      "comments": [
+        {"commentId": 1, "author": "casebot", "createdAt": "2026-11-16T15:00:00Z",
+         "body": "@jreyes Draft request to Lakeshore Orthopedics (records + bills, 8/14/2026 to present) attached as draft v1. Reply \"send\" to approve."},
+        {"commentId": 2, "author": "jreyes", "createdAt": "2026-11-16T16:20:00Z", "body": "send"},
+        {"commentId": 3, "author": "dpike", "createdAt": "2026-11-17T09:10:00Z",
+         "body": "@casebot hold on, change the date range to start 8/1/2026, client saw them once before the accident."}
+      ]
+    },
+    {
+      "noteId": 900102, "projectId": 5001, "isTask": true, "isCompleted": false,
+      "author": "jreyes", "assignee": "casebot", "createdAt": "2026-11-18T13:00:00Z", "targetDate": "2026-11-25",
+      "body": "@casebot request imaging records and CD from Midtown Imaging.",
+      "comments": []
+    },
+    {
+      "noteId": 900201, "projectId": 6001, "isTask": true, "isCompleted": false,
+      "author": "kwhite", "assignee": "casebot", "createdAt": "2026-11-19T15:30:00Z", "targetDate": "2026-11-26",
+      "body": "@casebot send Granite Mutual a letter of representation and ask for the PIP payment log on claim GM-44817-A.",
+      "comments": []
+    },
+    {
+      "noteId": 900202, "projectId": 6001, "isTask": true, "isCompleted": false,
+      "author": "kwhite", "assignee": "casebot", "createdAt": "2026-11-19T15:35:00Z", "targetDate": "2026-11-26",
+      "body": "@casebot get the itemized bill from Bayview PT. Close this out when it's done.",
+      "comments": []
+    },
+    {
+      "noteId": 900301, "projectId": 7001, "isTask": true, "isCompleted": false,
+      "author": "intake1", "assignee": "casebot", "createdAt": "2026-11-20T17:40:00Z", "targetDate": "2026-11-27",
+      "body": "@casebot get everything from Mercy for Samuel.",
+      "comments": [
+        {"commentId": 11, "author": "casebot", "createdAt": "2026-11-20T18:00:00Z",
+         "body": "@intake1 What is the client's date of birth? Mercy will need it to locate the chart."},
+        {"commentId": 12, "author": "rsingh", "createdAt": "2026-11-20T18:25:00Z",
+         "body": "DOB is 04/09/1988. It's also on the signed authorization in the file."}
+      ]
+    },
+    {
+      "noteId": 900302, "projectId": 7002, "isTask": true, "isCompleted": false,
+      "author": "lbaker", "assignee": "casebot", "createdAt": "2026-11-20T23:50:00Z", "targetDate": "2026-11-24",
+      "body": "@casebot follow up with Sunset Chiro on the records we requested last month, nothing has come in.",
+      "comments": []
+    }
+  ]
+}

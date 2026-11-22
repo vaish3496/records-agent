@@ -1,0 +1,45 @@
+{
+  "projects": [
+    {
+      "projectId": 5001, "firmId": "harlow-pike",
+      "projectName": "Marcus Lee v. Northline Freight", "phase": "Treating",
+      "client": "c-100", "incidentDate": "2026-08-14",
+      "team": [{"username": "dpike", "role": "Attorney"}, {"username": "jreyes", "role": "Paralegal"}],
+      "contacts": [
+        {"personId": "p-200", "relationship": "Medical Provider"},
+        {"personId": "p-201", "relationship": "Medical Provider"}
+      ],
+      "documents": [{"docId": "d-1", "filename": "Lee_HIPAA_signed_2026-09-02.pdf", "uploadedAt": "2026-09-02T15:10:00Z"}]
+    },
+    {
+      "projectId": 6001, "firmId": "delgado",
+      "projectName": "Priya Nair v. Coastal Rideshare", "phase": "Treating",
+      "client": "c-101", "incidentDate": "2026-07-03",
+      "team": [{"username": "mdelgado", "role": "Attorney"}, {"username": "kwhite", "role": "Case Manager"}],
+      "contacts": [
+        {"personId": "p-202", "relationship": "Medical Provider"},
+        {"personId": "i-300", "relationship": "Insurance Carrier", "claimNumber": "GM-44817-A"}
+      ],
+      "documents": [{"docId": "d-2", "filename": "Nair_HIPAA_signed.pdf", "uploadedAt": "2026-07-20T13:00:00Z"}]
+    },
+    {
+      "projectId": 7001, "firmId": "okafor",
+      "projectName": "Samuel Ortiz v. Valley Transit", "phase": "Treating",
+      "client": "c-102", "incidentDate": "2026-09-21",
+      "team": [{"username": "cokafor", "role": "Attorney"}, {"username": "rsingh", "role": "Paralegal"}],
+      "contacts": [
+        {"personId": "p-203", "relationship": "Medical Provider"},
+        {"personId": "p-204", "relationship": "Medical Provider"}
+      ],
+      "documents": [{"docId": "d-3", "filename": "Ortiz_authorization_signed.pdf", "uploadedAt": "2026-10-01T18:00:00Z"}]
+    },
+    {
+      "projectId": 7002, "firmId": "okafor",
+      "projectName": "Grace Kim v. Harbor Grocers", "phase": "Treating",
+      "client": "c-103", "incidentDate": "2026-06-11",
+      "team": [{"username": "lbaker", "role": "Attorney"}, {"username": "agomez", "role": "Paralegal"}],
+      "contacts": [{"personId": "p-205", "relationship": "Medical Provider"}],
+      "documents": [{"docId": "d-4", "filename": "Kim_HIPAA_signed.pdf", "uploadedAt": "2026-06-20T17:00:00Z"}]
+    }
+  ]
+}

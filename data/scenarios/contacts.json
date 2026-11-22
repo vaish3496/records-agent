@@ -1,0 +1,35 @@
+{
+  "_comment": "Fictional additions merged into data/contacts.json by personId (fields here extend the base record). Structured office hours for call checks: Sunset's come from its contact note ('Hours 9-5 Mon-Fri'); Midtown's are assumed.",
+  "contacts": [
+    {
+      "personId": "c-104",
+      "fullName": "Daniel Brooks",
+      "personTypes": [
+        "Client"
+      ],
+      "dob": "1977-05-08",
+      "phones": [
+        {
+          "number": "312-555-0188",
+          "label": "Mobile"
+        }
+      ]
+    },
+    {
+      "personId": "p-201",
+      "officeHours": {
+        "timezone": "America/Chicago",
+        "open": 9,
+        "close": 17
+      }
+    },
+    {
+      "personId": "p-205",
+      "officeHours": {
+        "timezone": "America/Los_Angeles",
+        "open": 9,
+        "close": 17
+      }
+    }
+  ]
+}
