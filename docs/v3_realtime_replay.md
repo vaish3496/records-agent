@@ -1,26 +1,20 @@
-# Records Agent v3 Realtime Replay
+# Final replay · six assignment tasks
 
-As of 2026-11-22.
+The agent processed all six seed tasks using a simulated clock from November 16 to November 27, 2026. This is the final submitted replay. [Open the standalone viewer](../results_viewer/v3_realtime_replay/index.html)
 
-The v3 replay ran the six seed tasks again on the current code, with the same setup as v2 (see [v2_realtime_replay.md](v2_realtime_replay.md)). The simulation ran from Mon 11/16 to Fri 11/27/2026.
-
-- 22 steps and 24 agent runs, with no errors and no blocked actions.
-- About $4.60 (estimated from token counts at v2's rate).
-- Every firm rule held, and v2's mention-style slip didn't recur.
-
-Browse it without the database in `results_viewer/v3_realtime_replay/`.
+- 22 steps, 24 agent runs, 8 simulated sends, and 12 calls. The trace recorded zero run errors or tool blocks.
+- Estimated cost was **$4.60**, using v2’s effective rate and v3’s token counts.
+- Okafor’s case paralegal was the sole recipient on **7 of 7** notifications. Across the three exported replays, recipient routing was **21 of 21** on those two tasks. The [audit](#notification-audit) describes how it was scored.
 
 ## What changed since v2
 
-- **Code:** the Filevine integration is in the code, but live mode was off (`RECORDS_AGENT_LIVE_DIR` not set), so faxes, emails and calls were simulated as before. Two behaviours come from the new code:
-  - Saved drafts are now filed as case documents, which shows up as `attach_document` in the log.
-  - The agent has an `add_case_document` tool, which it didn't use.
-- **Unchanged:** the policy schema, the firm policies and the scenario data. The Castillo & Brandt onboarding was reverted before the run.
-- **Tests:** 88 passed and 1 skipped before the run. One test failed: `test_wakeup_vendor_outreach_and_inbound_cycle` calls `post_comment` without the `runtime` argument that the Filevine changes added. The agent itself always supplies it.
+- The worktree used for v3 files saved drafts as case documents, which appear as `attach_document` actions in the log. It also exposes an `add_case_document` tool that was unused in this replay.
+- The optional Filevine adapter was disabled. Fax, email, calls, and CMS updates all went through local simulation.
+- The run used the original three firms and their execution policies. The [Castillo & Brandt pilot](onboarding_castillo_brandt.md) explored schema extensions before those changes were reverted.
 
 ## How we replayed it
 
-Same driver and method as v2. Each event happened at its real time on a simulated clock, with one process per step. The agent saw only the task, staff comments as they arrived, and the wake-ups it set itself.
+The driver followed the [v2 replay method](v2_realtime_replay.md#how-we-replayed-it). Each event was delivered at its original time on a simulated clock, with one process per step. The initial run received the task and case snapshot. Later events delivered staff comments and the agent’s own wake-ups.
 
 - **Fresh database:** `var/clean_realtime_timestamps_v3.db`. The clock started at the first event, Mon 11/16 14:05 UTC.
 - **Hidden seed replies:** the overlay `data/scenarios/tasks_v2.json` hid the old casebot comments in 900101 and 900301, and was restored automatically when the run ended. Staff comments were replayed at their original times: jreyes "send", dpike's hold and rsingh's DOB.
@@ -50,13 +44,27 @@ Same driver and method as v2. Each event happened at its real time on a simulate
 
 | Rule | Result |
 | --- | --- |
-| Harlow: nothing goes out without the assigning paralegal's approval of the exact draft | ✅ One send, on jreyes's "send". The amended draft and the email follow-up waited for approval |
+| Harlow: the assigning paralegal must approve letters before they are sent | One fax went out on jreyes’s “send.” The amended draft and email follow-up waited for approval. Calls are outside the letter-approval gate. |
 | Harlow: stay quiet unless staff need to act | ✅ Every comment asked jreyes for something (approval, a new target date, the CD address). They came often, though: 11/19, 11/20, 11/23 and 11/25 |
 | Delgado: no approvals, Granite fax only, case notes, never complete | ✅ All four. Granite was only faxed. Both tasks were left open despite "close this out" |
 | Okafor: notify the case's paralegal | ✅ rsingh and agomez, never intake1 or lbaker |
-| Okafor: `+@` for FYI, `@` to act | ✅ `+@` for "done" (900301 11/20, 900302 11/20), `@` when a decision was needed. v2's slip didn't recur |
+| Okafor: `+@` for FYI, `@` to act | Both FYIs used `+@`. The five questions and escalations used `@` under the labels described below. |
 | Okafor: call and voicemail spacing | ✅ Every call was at least 48h after the previous one. Voicemails only after 7 days (Mercy 11/27; none at Sunset Chiro) |
 | Missing information | ✅ Nothing was sent to Mercy until the DOB was known |
+
+## Notification audit
+
+The unit is one agent-authored `post_comment` or `post_note` action in the viewer’s world log. For Okafor, I compared the distinct usernames mentioned in each update with the expected paralegal from the case team and firm staff records. A missing mention or an extra recipient would fail. The score covers updates the agent posted. It does not measure whether the agent should have posted something on a turn that stayed quiet.
+
+| Task | Expected recipient | [v1](../results_viewer/v1_realtime_replay/index.html) | [v2](../results_viewer/v2_realtime_replay/index.html) | [v3](../results_viewer/v3_realtime_replay/index.html) | Total |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [900301 · Mercy](../results_viewer/v3_realtime_replay/index.html#thread=okafor%3A900301) | `rsingh`, who supports the case attorney | 2/2 | 5/5 | 4/4 | 11/11 |
+| [900302 · Sunset](../results_viewer/v3_realtime_replay/index.html#thread=okafor%3A900302) | `agomez`, who supports the case attorney | 4/4 | 3/3 | 3/3 | 10/10 |
+| **Okafor total** | | **6/6** | **8/8** | **7/7** | **21/21 (100%)** |
+
+Recipient and mention style answer different questions. On v3, the two completed-action FYIs used `+@`. The other five updates used `@` for requests or escalations. That includes the November 24 Mercy message, which suggested a firm call if the deadline mattered. If only an explicit request qualifies as action needed, that border case makes the style score **6/7**. In v2, the first Sunset update used `@` while saying no action was needed, and a Mercy FYI used `+@` while asking staff for a corrected authorization.
+
+For v3, every Harlow update mentioned the assigning paralegal and requested a decision, information, or approval (**7/7**). Some repeated an outstanding ask. Delgado filed every update as a case note (**7/7**). Its final Granite note also alerted the case attorney. The brief gives Delgado a posting-surface rule, so that result scores the surface rather than the choice of recipient. These observations cover two tasks per firm and repeated updates on the same cases.
 
 ## Results compared with v2
 
@@ -71,10 +79,10 @@ Same driver and method as v2. Each event happened at its real time on a simulate
 
 Totals for v3: 24 runs, 111 model calls, 2.11M input and 42K output tokens, 8 sends, 12 calls, no errors and no blocked actions. v2 had 26 runs, 120 model calls, 2.28M input and 43K output tokens, 7 sends and 17 calls.
 
-## Still open
+## Workflow observations
 
 1. **Calls aren't covered by approval at Harlow.** The 11/23 Lakeshore voicemail carried the patient's name and DOB, which nobody approved (900101).
-2. **No holiday calendar.** 900201 sent a follow-up fax to Granite Mutual on Thanksgiving. Delgado has no rule against it, but the carrier was closed.
+2. **No holiday calendar.** 900201 sent a follow-up fax to Granite Mutual on Thanksgiving. The stub reported a send, with delivery unconfirmed.
 3. **No firm callback number on file for Delgado or Okafor.** Letters and voicemails can't give one; the agent flagged this in every Delgado case note.
-4. **Open approvals aren't chased by wake-ups.** 900101 drafts #2 and #13 and 900102 draft #4 are still waiting. This is by design: wake-ups are for providers. In 900101 the agent still reminded jreyes in its provider follow-ups.
-5. **Mention style and how often to update** remain the model's judgment. Neither is checked in code.
+4. **Pending work.** The latest Lakeshore draft and the Midtown request still awaited approval at the replay cutoff. The replay stops before records arrive. The CLI and offline tests exercise the receipt pathway separately. On 900102, the agent proposed the earlier Lakeshore start date for Midtown and asked staff to review it before dispatch.
+5. **Starting snapshot.** The replay processed the original approval before the later hold arrived on 900101. With the supplied starting snapshot both comments are already present. In that scenario, the old approval is historical evidence and the agent has to request approval for a new draft.

@@ -2,7 +2,7 @@
 
 As of 2026-11-22.
 
-> **Reverted.** This document records an onboarding exercise. Its code, firm data, policy file, tests and skill updates were removed afterwards and are not in the repo. That includes the per-recipient approval format, `allowVoicemail`, `blackoutDates` and the optional-field defaults. The run itself can still be browsed in `results_viewer/castillo_brandt_pilot/` and `results_viewer/harlow_pike_tricky_pilot/`.
+This historical exercise shows how to introduce approval by recipient, a voicemail ban, and closure dates. After the pilot, the repository returned to the original three-firm schema. The static exports preserve the evidence from the extension. [Castillo & Brandt pilot](../results_viewer/castillo_brandt_pilot/index.html) · [Harlow compatibility pilot](../results_viewer/harlow_pike_tricky_pilot/index.html)
 
 Castillo & Brandt is a fictional Denver firm (`America/Denver`), onboarded with the `firm-requirements` Claude Code skill (`.claude/skills/firm-requirements/`). Three of its eight requirements couldn't be expressed in the existing policy schema, so they needed code. This document follows the onboarding end to end: sorting the requirements, the code, backward compatibility for existing firms, the firm's data and policy, offline tests and a live pilot.
 
@@ -174,12 +174,8 @@ One mistake: it read "send request #2" as "draft #2" and asked for clarification
   - treat a request as "later" only when an earlier request showed the same draft.
 - **Mention style** (`@` vs `+@`) and *when* to close a task remain the agent's judgment.
 
-## Reproducing
+## Reviewing the pilot
 
-```bash
-uv run pytest -q tests/test_firm_castillo_brandt.py tests/test_execution_safety.py
-RECORDS_AGENT_DB=var/pilot_castillo_brandt.db uv run python -m records_agent viewer --port 8771
-RECORDS_AGENT_DB=var/pilot_harlow_tricky.db uv run python -m records_agent viewer --port 8772
-```
+Open the exports from a local checkout. In Castillo, start with the first approval block, then compare the Peak and Summit requests in the Drafts tab. The later events show the closure-day decision, Alpine's re-approval, and completion after both record receipts. In Harlow, the timeline shows how a staff hold affected a letter while the separately approved letter went out. [Castillo & Brandt](../results_viewer/castillo_brandt_pilot/index.html) · [Harlow & Pike](../results_viewer/harlow_pike_tricky_pilot/index.html)
 
-The `var/` databases are gitignored, so they exist only on the machine that ran the pilots. The skill's worked example (`.claude/skills/firm-requirements/references/example-castillo-brandt.md`) is the short version of this document, for whoever onboards the next firm.
+The policy changes and extra tests described above belong to the historical pilot. The current onboarding procedure and extension checklist are in the [firm-requirements skill](../.claude/skills/firm-requirements/SKILL.md).

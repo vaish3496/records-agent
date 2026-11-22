@@ -1,16 +1,16 @@
 # Results viewer
 
-Static copies of the log viewer (`src/records_agent/viewer/`) for runs whose databases live in the gitignored `var/` folder. Open `index.html` in a browser, or a run's own `index.html` directly. No database, server or Python is needed.
+Open [the final v3 replay](v3_realtime_replay/index.html) from a local checkout in your browser. The export includes its data in the adjacent `data.js`. It runs without a database, server, Python, or model key. Use the sidebar to select a task and the tabs to inspect its timeline, drafts, approvals, task thread, or outreach. [All runs](index.html)
 
 | Folder | Run | Database it was exported from |
 | --- | --- | --- |
-| `v3_realtime_replay/` | The six seed tasks on the final code, same setup as v2 | `var/clean_realtime_timestamps_v3.db` |
+| [v3 realtime replay](v3_realtime_replay/index.html) | Final six-task simulation and [notification audit](../docs/v3_realtime_replay.md#notification-audit) | `var/clean_realtime_timestamps_v3.db` |
 | `v2_realtime_replay/` | Six seed tasks, simulated 11/16 to 11/27/2026 | `var/clean_realtime_timestamps_v2.db` |
 | `v1_realtime_replay/` | First realtime replay of the seed tasks | `var/clean_realtime_timestamps.db` |
-| `castillo_brandt_pilot/` | Task 941001, the newly onboarded firm | `var/pilot_castillo_brandt.db` |
-| `harlow_pike_tricky_pilot/` | Task 900105, an existing firm on the new code | `var/pilot_harlow_tricky.db` |
+| `castillo_brandt_pilot/` | Historical pilot of a new firm with recipient-specific approvals and closure rules | `var/pilot_castillo_brandt.db` |
+| `harlow_pike_tricky_pilot/` | Historical compatibility pilot on the same extension | `var/pilot_harlow_tricky.db` |
 
-Each folder holds the viewer's own `index.html`, unchanged apart from two script tags, and a `data.js` with everything its API returned: the overview, every thread and the firm memory. A small shim answers the viewer's `/api/...` requests from `data.js`. The exports were checked against the live viewer's API responses and match exactly. "Live refresh" has no effect, because the data is fixed.
+Each folder holds the viewer HTML and the exported overview, thread details, and memory snapshots. The browser reads the fixed dataset through the same paths the local viewer uses. The database paths above identify the historical sources. The exports are the review artifacts included in the repository.
 
 ## Exporting another run
 
